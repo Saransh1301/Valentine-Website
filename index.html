@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Aloo 💖 My Valentine</title>
+
+<style>
+/* 🌸 BASE */
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,182,213,0.7), transparent 45%),
+    radial-gradient(circle at 85% 30%, rgba(255,215,235,0.65), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(255,170,210,0.6), transparent 50%),
+    linear-gradient(-45deg, #ffd1dc, #ff9ebc, #ffc3e1, #ffb3d9);
+
+  background-size: 200% 200%;
+  animation: bgMove 14s ease infinite;
+}
+
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ✨ GLOW BLOBS */
+.blob {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.6;
+  animation: floatBlob 18s infinite alternate ease-in-out;
+}
+
+.blob.one {
+  background: #ff6fae;
+  top: -120px;
+  left: -120px;
+}
+
+.blob.two {
+  background: #ffc1dc;
+  bottom: -140px;
+  right: -140px;
+}
+
+@keyframes floatBlob {
+  to { transform: translate(-40px, -40px); }
+}
+
+/* 🎞 SLIDES */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+  color: #7a003c;
+}
+
+.slide.active {
+  display: flex;
+  animation: slideIn 1.2s ease forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* 💖 HEARTS — bottom ➜ top */
+.heart {
+  position: fixed;
+  bottom: -25px;
+  font-size: 22px;
+  animation: heartUp 7s linear infinite;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+@keyframes heartUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* 🧸🏀 FLOATING ITEMS — top ➜ bottom */
+.fall-item {
+  position: fixed;
+  top: -30px;
+  font-size: 24px;
+  animation: fallDown 7s linear infinite;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+@keyframes fallDown {
+  to {
+    transform: translateY(130vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 🌧 LIGHT RAIN — top ➜ bottom */
+.rain {
+  position: fixed;
+  top: -15px;
+  width: 2px;
+  height: 18px;
+  background: rgba(255,255,255,0.35);
+  border-radius: 50%;
+  animation: rainDown 5s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes rainDown {
+  to {
+    transform: translateY(120vh);
+    opacity: 0;
+  }
+}
+
+/* 🎀 TEXT */
+h1 { font-size: 2.8rem; }
+p { font-size: 1.2rem; line-height: 1.9; }
+
+/* 💕 BUTTONS */
+button {
+  padding: 16px 44px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(135deg, #ff4f9a, #ff77b7);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+/* 📜 CARD */
+.card {
+  background: rgba(255,255,255,0.48);
+  padding: 55px;
+  border-radius: 40px;
+  backdrop-filter: blur(16px);
+  max-width: 900px;
+}
+
+/* 🌸 MEMORY SLIDE */
+.memory-card {
+  font-size: 1.3rem;
+  line-height: 2.1;
+}
+
+/* ⬇️ NEXT BUTTON */
+.next-btn {
+  display: block;
+  margin: 35px auto 0;
+  animation: pulse 1.6s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+  100% { transform: scale(1); }
+}
+
+/* 📸 SLIDESHOW */
+.slideshow {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  margin: 25px 0;
+}
+
+.slideshow img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 25px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.slideshow img.active {
+  opacity: 1;
+}
+
+/* 🎥 VIDEOS */
+.videos {
+  display: flex;
+  justify-content: center;
+}
+
+.videos video {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 25px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* 💬 POPUP MESSAGE */
+.popup {
+  position: fixed;
+  padding: 14px 28px;
+  background: #fff0f6;
+  border-radius: 30px;
+  font-weight: 600;
+  color: #7a003c;
+  box-shadow: 0 12px 35px rgba(255,80,140,0.35);
+  animation: popFloat 1.8s ease forwards;
+  z-index: 9999;
+}
+
+@keyframes popFloat {
+  0% { transform: translate(-50%, 10px) scale(0.8); opacity: 0; }
+  30% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -35px) scale(1.05); }
+}
+
+/* 💍 FINAL PROMISE */
+.final-card h1 {
+  font-size: 3.2rem;
+  margin-bottom: 25px;
+  animation: glow 2s infinite alternate;
+}
+
+.final-card p {
+  font-size: 1.35rem;
+  line-height: 2;
+  color: #6a0033;
+}
+
+@keyframes glow {
+  to { text-shadow: 0 0 35px #ff2e88; }
+}
+
+/* ☁️ PINK CLOUDS — subtle but fuller background */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,190,215,0.45), transparent 45%),
+    radial-gradient(circle at 70% 25%, rgba(255,200,225,0.4), transparent 50%),
+    radial-gradient(circle at 40% 70%, rgba(255,170,210,0.35), transparent 55%),
+    radial-gradient(circle at 80% 75%, rgba(255,185,220,0.4), transparent 50%);
+  filter: blur(90px);
+  opacity: 0.9;
+  animation: cloudFloat 28s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes cloudFloat {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-60px, -40px);
+  }
+}
+
+audio {
+  width: 100%;
+  max-width: 420px;
+  margin: 12px auto;
+  display: block;
+  border-radius: 12px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="blob one"></div>
+<div class="blob two"></div>
+
+<audio autoplay loop id="bgMusic">
+  <source src="MUSIC-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+<div class="slide active">
+  <div>
+    <h1>💖 Will you be my Valentine, Aloo?</h1>
+    <div id="btnWrap">
+      <button id="yesBtn" onclick="yesClicked()">YES 💘</button>
+      <button id="noBtn" onclick="noClicked()">NO 💔</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide">
+  <div class="card memory-card">
+    🌸 Class 11th — an extrovert girl & a quiet introvert boy  
+    <br>🤍 You made me feel safe, loved & deeply cared  
+    <br>💋 Tuition class kisses & teasing between lectures  
+    <br>🌧 Rainy day memories  
+    <br>📖 Our letter copies  
+    <br>🏀 Basketball captaincies & me in shorts  
+    <br>🎓 Farewell tears  
+    <br>💞 Long distance — but never distant hearts  
+    <button class="next-btn" onclick="next()">Next ➤</button>
+  </div>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide">
+  <div class="card">
+    <h1>Our Memories 📸</h1>
+    <div class="slideshow" id="slideshow">
+      <img src="PIC-1.jpeg" class="active">
+      <img src="PIC-2.jpeg">
+      <img src="PIC-3.jpeg">
+      <img src="PIC-4.jpeg">
+      <img src="PIC-5.jpeg">
+    </div>
+    <button onclick="next()">Next ➤</button>
+  </div>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="videoSlide">
+  <div class="card">
+    <h1>Our Cute Videos 🎬</h1>
+    <div class="videos">
+      <video id="video1" muted>
+        <source src="VID-1.mp4" type="video/mp4">
+      </video>
+      <video id="video2" muted style="display:none">
+        <source src="VID-2.mp4" type="video/mp4">
+      </video>
+    </div>
+    <button onclick="next()">Next ➤</button>
+  </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+  <div class="card">
+    <h1>Voice Notes for You 🎙</h1>
+
+    <audio controls>
+      <source src="MUSIC-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <br><br>
+
+    <button onclick="next()">Next ➤</button>
+  </div>
+</div>
+
+
+
+<!-- FINAL SLIDE -->
+<div class="slide final">
+  <div class="card final-card">
+    <h1>💍 Don’t Forget…</h1>
+    <p>
+      We are already married in every way that matters.  
+      <br><br>
+      Our souls chose each other long before promises,  
+      long before distance,  
+      long before time tried to test us.  
+      <br><br>
+      No matter where life takes us —  
+      <b>you are my home, my forever, my always.</b>  
+      <br><br>
+      This isn’t a question anymore.  
+      It’s a promise. 💖
+    </p>
+  </div>
+</div>
+
+<script>
+let slides = document.querySelectorAll('.slide');
+let index = 0;
+let slideshowInterval;
+
+const messages = [
+  "Think again 😏",
+  "Are you sure? 🥺",
+  "You know the answer 💖",
+  "My heart says YES 💘",
+  "Destiny already decided 😈"
+];
+
+function startSlideshow() {
+  const imgs = document.querySelectorAll('#slideshow img');
+  let i = 0;
+  slideshowInterval = setInterval(() => {
+    imgs[i].classList.remove('active');
+    i = (i + 1) % imgs.length;
+    imgs[i].classList.add('active');
+  }, 2500);
+}
+
+function stopSlideshow() {
+  clearInterval(slideshowInterval);
+}
+
+/* 🎥 FIXED VIDEO LOOP */
+function startVideos() {
+  const v1 = document.getElementById('video1');
+  const v2 = document.getElementById('video2');
+
+  v1.currentTime = 0;
+  v2.currentTime = 0;
+
+  v1.style.display = 'block';
+  v2.style.display = 'none';
+
+  v1.play();
+
+  v1.onended = () => {
+    v1.style.display = 'none';
+    v2.style.display = 'block';
+    v2.currentTime = 0;
+    v2.play();
+  };
+
+  v2.onended = () => {
+    v2.style.display = 'none';
+    v1.style.display = 'block';
+    v1.currentTime = 0;
+    v1.play();
+  };
+}
+
+function next() {
+  stopSlideshow();
+  slides[index].classList.remove('active');
+  index++;
+  if (index < slides.length) {
+    slides[index].classList.add('active');
+    if (slides[index].querySelector('#slideshow')) startSlideshow();
+    if (slides[index].id === "videoSlide") startVideos();
+  }
+}
+
+function yesClicked() { next(); }
+
+let yesScale = 1;
+let noScale = 1;
+
+function noClicked() {
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+
+  yesScale += 0.15;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  noScale = Math.max(0.5, noScale - 0.12);
+  noBtn.style.transform = `scale(${noScale})`;
+
+  const wrap = document.getElementById('btnWrap');
+  const rect = wrap.getBoundingClientRect();
+
+  const popup = document.createElement('div');
+  popup.className = 'popup';
+  popup.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+  popup.style.left = rect.left + rect.width / 2 + "px";
+  popup.style.top = rect.top - 15 + "px";
+
+  document.body.appendChild(popup);
+  setTimeout(() => popup.remove(), 1800);
+}
+
+/* 💖 HEARTS — bottom to top */
+setInterval(() => {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerText = '💖';
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 7000);
+}, 260);
+
+/* 🧸🏀 TEDDY + BASKETBALL — top to bottom */
+const fallingItems = ['🧸', '🏀'];
+
+setInterval(() => {
+  const item = document.createElement('div');
+  item.className = 'fall-item';
+  item.innerText = fallingItems[Math.floor(Math.random() * fallingItems.length)];
+  item.style.left = Math.random() * 100 + 'vw';
+  item.style.fontSize = (20 + Math.random() * 14) + 'px';
+  item.style.animationDuration = (6 + Math.random() * 4) + 's';
+
+  document.body.appendChild(item);
+  setTimeout(() => item.remove(), 9000);
+}, 500);
+
+/* 🌧 LIGHT RAIN — top to bottom */
+setInterval(() => {
+  const drop = document.createElement('div');
+  drop.className = 'rain';
+  drop.style.left = Math.random() * 100 + 'vw';
+  drop.style.animationDuration = (4 + Math.random() * 3) + 's';
+  drop.style.opacity = Math.random() * 0.4 + 0.2;
+
+  document.body.appendChild(drop);
+  setTimeout(() => drop.remove(), 6000);
+}, 180);
+
+
+
+
+/* 🎵 BG MUSIC */
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0;
+let bgStarted = false;
+
+document.addEventListener("click", () => {
+  if (bgStarted) return;
+  bgStarted = true;
+  bgMusic.play().catch(() => {});
+  let v = 0;
+  const fade = setInterval(() => {
+    if (v < 0.35) {
+      v += 0.02;
+      bgMusic.volume = v;
+    } else clearInterval(fade);
+  }, 120);
+}, { once: true });
+
+</script>
+
+</body>
+</html>
